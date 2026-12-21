@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虫族主攻灌溉虫蛋的日常_虫巢幼体培育日常_虫族水脉灌溉日志</title>
+<meta name="description" content="虫族主攻灌溉虫蛋的日常全记录：从水脉调度、虫蛋温湿度看护到幼体破壳，呈现虫巢作业流程、灌溉虫蛋技巧与经验复盘。">
+<meta name="keywords" content="虫族主攻灌溉虫蛋的日常,虫巢幼体培育,虫卵灌溉,水脉调度">
+<meta name="author" content="虫巢水脉记录站">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="虫族主攻灌溉虫蛋的日常_虫巢幼体培育日常_虫族水脉灌溉日志">
+<meta property="og:description" content="从水脉晨检到破壳记录，一份关于虫族主攻灌溉虫蛋的日常作业日志。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f6f5c;
+  --brand-2:#2f9e83;
+  --brand-3:#7ec9b2;
+  --accent:#c9863a;
+  --ink:#152521;
+  --ink-2:#3a524b;
+  --muted:#6b817a;
+  --bg:#f3f8f6;
+  --card:#ffffff;
+  --line:#dbe9e4;
+  --shadow:0 10px 30px rgba(24,64,54,.10);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-3);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand-3);color:#0e2b24}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(243,248,246,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.05rem;color:var(--ink);letter-spacing:.5px}
+.logo-mark{
+  width:38px;height:38px;border-radius:12px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;color:#eafaf5;font-size:.95rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(31,111,92,.35);
+}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:.45rem .7rem;font-size:1.1rem;color:var(--brand);cursor:pointer;
+}
+.primary-nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;align-items:center;flex-wrap:wrap}
+.primary-nav a{
+  display:block;padding:.45rem .75rem;border-radius:9px;font-size:.93rem;color:var(--ink-2);font-weight:600;
+  transition:background .25s,color .25s;
+}
+.primary-nav a:hover,.primary-nav a:focus-visible{background:var(--brand-3);color:#0d2e26;text-decoration:none}
+.search-box{display:flex;align-items:center;gap:.35rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.25rem .4rem .25rem .8rem}
+.search-box input{border:0;background:transparent;outline:none;font-size:.88rem;width:9.5rem;color:var(--ink);font-family:inherit}
+.search-box button{
+  border:0;border-radius:999px;background:var(--brand);color:#ecfbf6;padding:.35rem .75rem;
+  font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;transition:background .25s,transform .2s;
+}
+.search-box button:hover{background:var(--brand-2);transform:translateY(-1px)}
+
+@media (max-width:900px){
+  .nav-toggle{display:block}
+  .primary-nav{
+    position:absolute;left:0;right:0;top:100%;background:var(--card);
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    max-height:0;overflow:hidden;transition:max-height .35s ease;
+  }
+  .primary-nav.open{max-height:460px}
+  .primary-nav ul{flex-direction:column;align-items:stretch;padding:.5rem .9rem 1rem;gap:.15rem}
+  .primary-nav a{padding:.6rem .7rem}
+  .search-box{width:100%;margin:.2rem 0 .5rem}
+  .search-box input{width:100%;flex:1}
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 85% -10%,rgba(126,201,178,.55),transparent 60%),
+    radial-gradient(700px 380px at 5% 110%,rgba(47,158,131,.30),transparent 62%),
+    linear-gradient(180deg,#eef7f4,#f3f8f6 70%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:center;padding:3.2rem 0 3.6rem}
+.eyebrow{
+  display:inline-block;background:#dcf1ea;color:var(--brand);font-size:.8rem;font-weight:800;
+  letter-spacing:1px;padding:.3rem .75rem;border-radius:999px;margin-bottom:.9rem;
+}
+h1{font-size:clamp(1.65rem,3.9vw,2.7rem);line-height:1.25;margin:.2rem 0 .9rem;letter-spacing:.5px}
+h1 em{font-style:normal;color:var(--brand)}
+.lead{font-size:1.02rem;color:var(--ink-2);max-width:44ch;margin:0 0 1.4rem}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;border-radius:12px;padding:.65rem 1.2rem;
+  font-weight:700;font-size:.94rem;cursor:pointer;border:1px solid transparent;font-family:inherit;
+  transition:transform .2s,box-shadow .25s,background .25s,color .25s;
+}
+.btn-primary{background:var(--brand);color:#eefbf7;box-shadow:0 8px 20px rgba(31,111,92,.30)}
+.btn-primary:hover{background:#195a4a;transform:translateY(-2px);text-decoration:none;color:#fff}
+.btn-ghost{background:var(--card);color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand-3);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap}
+.stat b{display:block;font-size:1.35rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.8rem;color:var(--muted)}
+.hero-figure{position:relative}
+.hero-figure img{border-radius:22px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+.hero-tag{
+  position:absolute;bottom:-14px;left:-10px;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:.6rem .9rem;font-size:.82rem;color:var(--ink-2);box-shadow:var(--shadow);
+  max-width:16rem;
+}
+.hero-tag b{color:var(--brand)}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;padding:2.2rem 0 2.6rem}
+  .hero-figure{order:-1}
+  .hero-tag{left:10px;bottom:-18px}
+}
+
+/* sections common */
+section{padding:3.2rem 0}
+.sec-head{max-width:60ch;margin-bottom:1.8rem}
+.sec-head h2{font-size:clamp(1.3rem,2.5vw,1.85rem);margin:.15rem 0 .6rem;line-height:1.3}
+.sec-head p{color:var(--ink-2);margin:0;font-size:.98rem}
+.kicker{font-size:.78rem;font-weight:800;letter-spacing:1.6px;color:var(--brand-2);text-transform:uppercase}
+
+/* cards grid */
+.grid{display:grid;gap:1.15rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.2rem;
+  transition:transform .25s,box-shadow .3s,border-color .25s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-3)}
+.card h3{font-size:1.02rem;margin:.35rem 0 .5rem}
+.card p{margin:0;font-size:.92rem;color:var(--ink-2)}
+.card .tagline{font-size:.74rem;font-weight:800;color:var(--accent);letter-spacing:1px}
+
+/* timeline / flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step}
+.flow-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1rem 1.15rem;position:relative;transition:transform .25s,box-shadow .3s;
+}
+.flow-item:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.flow-item::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-14px;left:1rem;width:30px;height:30px;border-radius:50%;
+  background:var(--brand);color:#effaf6;display:grid;place-items:center;font-weight:800;font-size:.85rem;
+  box-shadow:0 6px 14px rgba(31,111,92,.3);
+}
+.flow-item h3{margin:.5rem 0 .4rem;font-size:.98rem}
+.flow-item p{margin:0;font-size:.88rem;color:var(--ink-2)}
+
+@media (max-width:1024px){
+  .g4,.flow{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:680px){
+  .g4,.g3,.g2,.flow{grid-template-columns:1fr}
+}
+
+/* filter + entries */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:var(--card);color:var(--ink-2);border-radius:999px;
+  padding:.42rem .95rem;font-size:.86rem;font-weight:700;cursor:pointer;font-family:inherit;
+  transition:background .2s,color .2s,border-color .2s,transform .2s;
+}
+.chip:hover{border-color:var(--brand-3);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#effaf6;border-color:var(--brand)}
+.toolbar .count{margin-left:auto;font-size:.84rem;color:var(--muted)}
+
+.entry{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .3s,border-color .25s;
+}
+.entry:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand-3)}
+.entry img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.entry-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.entry-body h3{font-size:1.02rem;margin:0;line-height:1.45}
+.entry-body p{margin:0;font-size:.9rem;color:var(--ink-2)}
+.entry-meta{display:flex;align-items:center;gap:.6rem;font-size:.78rem;color:var(--muted);margin-top:auto;flex-wrap:wrap}
+.badge{background:#e6f4ef;color:var(--brand);border-radius:999px;padding:.12rem .6rem;font-weight:700}
+.entry-actions{display:flex;gap:.5rem;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:.7rem;margin-top:.2rem}
+.mini{
+  border:1px solid var(--line);background:#fbfefd;border-radius:9px;padding:.3rem .65rem;
+  font-size:.8rem;font-weight:700;color:var(--ink-2);cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:.3rem;transition:background .2s,border-color .2s,color .2s,transform .2s;
+}
+.mini:hover{border-color:var(--brand-3);transform:translateY(-1px)}
+.mini.liked{background:#e7f5ef;border-color:var(--brand-3);color:var(--brand)}
+.mini.saved{background:#fdf3e4;border-color:#e6c193;color:#a56b23}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:1.6rem;text-align:center;color:var(--muted)}
+
+/* split section */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center}
+.split img{border-radius:20px;box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+.split h2{font-size:clamp(1.3rem,2.4vw,1.8rem);margin:.15rem 0 .7rem}
+.split p{color:var(--ink-2);font-size:.96rem}
+.checklist{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.55rem}
+.checklist li{padding-left:1.7rem;position:relative;font-size:.93rem;color:var(--ink-2)}
+.checklist li::before{
+  content:"✔";position:absolute;left:0;top:0;width:1.2rem;height:1.2rem;border-radius:50%;
+  background:var(--brand-3);color:#0d3229;font-size:.72rem;display:grid;place-items:center;font-weight:800;
+}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+
+/* quote band */
+.band{
+  background:linear-gradient(120deg,#1b5f50,#2f9e83);color:#eafaf5;border-radius:24px;
+  padding:2.4rem clamp(1.2rem,4vw,3rem);box-shadow:var(--shadow);
+}
+.band h2{margin:.1rem 0 .8rem;font-size:clamp(1.25rem,2.4vw,1.75rem);color:#f2fffb}
+.band p{color:#d3efe6;margin:0;max-width:70ch;font-size:.97rem}
+.band-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.6rem}
+.band-stats div{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:.85rem 1rem}
+.band-stats b{display:block;font-size:1.2rem;color:#fbfffe}
+.band-stats span{font-size:.8rem;color:#c6e8de}
+@media (max-width:760px){.band-stats{grid-template-columns:repeat(2,1fr)}}
+
+/* faq */
+.faq{display:grid;gap:.75rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .25s,box-shadow .3s}
+.faq-item.open{border-color:var(--brand-3);box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:1rem 1.1rem;
+  font-size:.98rem;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .sign{color:var(--brand);font-size:1.15rem;line-height:1;transition:transform .3s}
+.faq-item.open .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{margin:0;padding:0 1.1rem 1.05rem;font-size:.92rem;color:var(--ink-2)}
+
+/* footer */
+.site-footer{background:#13302a;color:#bfdcd3;padding:3rem 0 1.6rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h4{color:#e9faf4;font-size:.95rem;margin:0 0 .8rem}
+.site-footer p{font-size:.88rem;color:#a9cdc2;margin:0 0 .6rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.42rem}
+.site-footer a{color:#bfdcd3;font-size:.88rem}
+.site-footer a:hover{color:#f0c68d}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#93bcb1;
+}
+@media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.footer-grid{grid-template-columns:1fr}}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:#13302a;color:#eafaf5;padding:.7rem 1.15rem;border-radius:999px;font-size:.88rem;font-weight:600;
+  box-shadow:0 14px 34px rgba(10,40,33,.35);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:90;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:22px;bottom:26px;z-index:80;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--brand);font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s,background .25s;font-family:inherit;
+}
+.to-top.show{opacity:1;transform:translateY(0)}
+.to-top:hover{background:var(--brand);color:#eefbf7}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(13,40,34,.55);display:grid;place-items:center;padding:1.2rem;
+  opacity:0;pointer-events:none;transition:opacity .3s;z-index:95;
+}
+.modal-mask.show{opacity:1;pointer-events:auto}
+.modal{
+  background:var(--card);border-radius:18px;max-width:480px;width:100%;padding:1.4rem 1.5rem;
+  box-shadow:0 24px 60px rgba(10,40,33,.35);transform:translateY(14px);transition:transform .3s;
+}
+.modal-mask.show .modal{transform:translateY(0)}
+.modal h3{margin:0 0 .6rem;font-size:1.08rem}
+.modal p{font-size:.92rem;color:var(--ink-2);margin:0 0 .9rem}
+.modal .close{margin-left:auto;display:block}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark">虫</span>
+      虫族主攻灌溉虫蛋的日常
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="打开导航菜单">☰</button>
+    <nav class="primary-nav" id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">日常概览</a></li>
+        <li><a href="#flow">灌溉流程</a></li>
+        <li><a href="#log">作业日志</a></li>
+        <li><a href="#skills">经验复盘</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li>
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="搜索日志关键词" aria-label="搜索日志关键词">
+            <button type="button" id="searchBtn">搜索</button>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">水脉记录 · 第 412 期</span>
+        <h1 id="hero-title">虫族主攻灌溉虫蛋的<em>日常</em><br>一天十小时的水脉看护手记</h1>
+        <p class="lead">我们把虫巢水脉的调度、虫蛋的温湿度看护、破壳前后的补水节奏，整理成一条可以照着做的日常路线。这里记录的不是奇观，而是一份需要每天重复、每次复核的灌溉作业。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#log">查看作业日志</a>
+          <a class="btn btn-ghost" href="#flow">了解灌溉流程</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>18 段</b><span>水脉分区</span></div>
+          <div class="stat"><b>2.4 万枚</b><span>在护虫蛋</span></div>
+          <div class="stat"><b>96.7%</b><span>破壳率区间</span></div>
+          <div class="stat"><b>312 天</b><span>连续记录</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=70" alt="虫巢水脉灌溉区的水流与湿润基质，展示灌溉虫蛋的日常作业环境" loading="lazy" width="900" height="675">
+        <figcaption class="hero-tag"><b>今日值班：</b>水脉三班、巡检两轮、破壳区补湿一次，全部按节奏完成。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Daily Overview</span>
+        <h2 id="about-title">虫族主攻灌溉虫蛋的日常，到底在忙什么</h2>
+        <p>灌溉不是把水泼上去，它是一套以水脉为骨架、以虫蛋状态为反馈的循环。每一个时段的水量、水压、水温，都要对应虫蛋的壳色、光泽和基质含湿量。</p>
+      </div>
+
+      <div class="grid g3">
+        <article class="card">
+          <span class="tagline">晨间</span>
+          <h3>水脉唤醒与压力校平</h3>
+          <p>天未亮就要把主水脉从静置状态唤醒，逐段校平水压。压力过高会冲松蛋床，过低则外层基质吸不满水，直接影响当天所有灌溉虫蛋的成败。</p>
+        </article>
+        <article class="card">
+          <span class="tagline">日中</span>
+          <h3>分区轮灌与含湿复核</h3>
+          <p>18 个分区按轮次推进，每灌完一段立即用手感加仪器双重复核。虫蛋表面发凉、壳色透青，说明吸水到位；发暗发沉则要立刻减量。</p>
+        </article>
+        <article class="card">
+          <span class="tagline">夜班</span>
+          <h3>静水维持与破壳预备</h3>
+          <p>夜里不追求大水量，只需维持基质湿度到清晨。临近破壳的虫蛋会单独移入低流速浅床，让幼体在出水时有缓冲。</p>
+        </article>
+      </div>
+
+      <div class="split" style="margin-top:2.2rem">
+        <div>
+          <span class="kicker">Rhythm</span>
+          <h2>把“灌溉虫蛋”拆成 6 个可复核的动作</h2>
+          <p>我们反复验证过一件事：日常的水脉作业越像流水线，越容易漏掉虫蛋的细微变化。于是把灌溉虫蛋的日常拆成 6 个动作，每个动作都留有确认点，谁做的、几点做的、复核人是谁，全部写在当日的作业板上。</p>
+          <ul class="checklist">
+            <li>测主水脉压力并记录起始值，确认无回流异常</li>
+            <li>核对当日需灌的蛋床编号与蛋龄分层</li>
+            <li>按分区推进轮灌，每段控制流速与喷洒角度</li>
+            <li>灌后 10 分钟内复核基质含湿与壳面状态</li>
+            <li>对疑似吸过量的虫蛋做减量隔离标记</li>
+            <li>收班前整备水脉、清洁喷头、封存作业记录</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=70" alt="灌溉水道与光照下的湿润地块，用于说明虫族灌溉虫蛋日常的水脉分区作业" loading="lazy" width="800" height="640">
+      </div>
+    </div>
+  </section>
+
+  <section id="flow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Process</span>
+        <h2 id="flow-title">一条完整的水脉灌溉流程</h2>
+        <p>从开工到收班，四个环节首尾相接。任何一环出现偏差，后一环都会被拉长，这也是虫族主攻灌溉虫蛋的日常强调“按点交付”的原因。</p>
+      </div>
+      <div class="flow">
+        <div class="flow-item">
+          <h3>取水与稳流</h3>
+          <p>从主水脉取样，先稳定流速再进入支线。水温与蛋床温度差控制在可接受范围内，避免冷热冲击。</p>
+        </div>
+        <div class="flow-item">
+          <h3>分区轮灌</h3>
+          <p>按蛋龄从老到新排轮次。老蛋床需要更均匀的慢渗，新蛋床则要更细的喷洒覆盖。</p>
+        </div>
+        <div class="flow-item">
+          <h3>状态复核</h3>
+          <p>观察壳面色泽、光泽与弹性，配合含湿读数判断是否到位。存疑的虫蛋当场标记，不拖到下轮。</p>
+        </div>
+        <div class="flow-item">
+          <h3>静置与收班</h3>
+          <p>灌后让水自行沉降，减少积涝。收班时封存记录、清洁管线，为次日的灌溉虫蛋作业留出干净起点。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="log" aria-labelledby="log-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Field Log</span>
+        <h2 id="log-title">近期灌溉虫蛋作业日志</h2>
+        <p>以下是正在持续更新的日常记录，可按类别筛选，也可用顶部搜索框查找关键词。每条日志都来自实际的虫巢水脉作业现场。</p>
+      </div>
+
+      <div class="toolbar" role="group" aria-label="日志筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部日志</button>
+        <button class="chip" data-filter="水脉" aria-pressed="false">水脉调度</button>
+        <button class="chip" data-filter="虫蛋" aria-pressed="false">虫蛋看护</button>
+        <button class="chip" data-filter="破壳" aria-pressed="false">破壳记录</button>
+        <button class="chip" data-filter="复盘" aria-pressed="false">经验复盘</button>
+        <span class="count" id="logCount">共 6 条</span>
+      </div>
+
+      <div class="grid g3" id="logGrid">
+        <article class="entry" data-cat="水脉">
+          <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=700&q=70" alt="清晨水脉支线的细水流灌溉场景，记录灌溉虫蛋日常的晨间水压校平" loading="lazy" width="700" height="438">
+          <div class="entry-body">
+            <span class="badge">水脉调度</span>
+            <h3>晨间压力校平：把 18 段水压拉到一个基准</h3>
+            <p>今天是本季第三次全区翻转轮次。晨间主水脉回流比上周慢了 6 分钟，排查后是两处支线接口积沉，清理后压力回到基准线。</p>
+            <div class="entry-meta"><span>12 月 3 日</span><span>值班：水脉三班</span></div>
+            <div class="entry-actions">
+              <button class="mini like" type="button">赞 <span class="num">42</span></button>
+              <button class="mini save" type="button">收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" data-cat="虫蛋">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=70" alt="湿润蛋床上的虫蛋与雾气，呈现灌溉虫蛋日常中的湿度看护状态" loading="lazy" width="700" height="438">
+          <div class="entry-body">
+            <span class="badge">虫蛋看护</span>
+            <h3>壳色偏暗的三号蛋床，减量之后恢复了光泽</h3>
+            <p>中午复核时发现三号蛋床壳色偏暗，判断是前一轮喷洒角度过直导致局部过湿。改为斜向慢渗后，两小时壳面重新透亮。</p>
+            <div class="entry-meta"><span>12 月 2 日</span><span>值班：看护二班</span></div>
+            <div class="entry-actions">
+              <button class="mini like" type="button">赞 <span class="num">37</span></button>
+              <button class="mini save" type="button">收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" data-cat="破壳">
+          <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=700&q=70" alt="浅床低流速灌溉区的柔和光线，对应灌溉虫蛋日常中的破壳预备场景" loading="lazy" width="700" height="438">
+          <div class="entry-body">
+            <span class="badge">破壳记录</span>
+            <h3>浅床低流速，为临近破壳的虫蛋留一道缓冲</h3>
+            <p>把即将破壳的 240 枚虫蛋移入浅床，水流转为低流速细雾。幼体破壳后的前半小时最容易受压，水位必须缓慢降。</p>
+            <div class="entry-meta"><span>12 月 1 日</span><span>值班：破壳组</span></div>
+            <div class="entry-actions">
+              <button class="mini like" type="button">赞 <span class="num">58</span></button>
+              <button class="mini save" type="button">收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" data-cat="水脉">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=70" alt="长条灌溉水道沿蛋床分区铺设，说明水脉调度在灌溉虫蛋日常中的作用" loading="lazy" width="700" height="438">
+          <div class="entry-body">
+            <span class="badge">水脉调度</span>
+            <h3>轮灌顺序重排：老蛋床优先，新蛋床细洒</h3>
+            <p>把蛋龄较长的分区提到轮次前面，用慢渗保证均匀；蛋龄新的分区排在后面，用细洒控制表层湿度，两段的停留时间相差近一倍。</p>
+            <div class="entry-meta"><span>11 月 30 日</span><span>值班：水脉一班</span></div>
+            <div class="entry-actions">
+              <button class="mini like" type="button">赞 <span class="num">29</span></button>
+              <button class="mini save" type="button">收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" data-cat="复盘">
+          <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=700&q=70" alt="夜间静水维持的蛋床表面反光，用于灌溉虫蛋日常的复盘记录" loading="lazy" width="700" height="438">
+          <div class="entry-body">
+            <span class="badge">经验复盘</span>
+            <h3>夜班水量减三成之后，清晨状态反而更稳</h3>
+            <p>连续一周把夜间灌水量下调三成，清晨复核时蛋床含湿更均匀，壳面没有出现前一日残留的湿膜，静置时间也缩短了。</p>
+            <div class="entry-meta"><span>11 月 28 日</span><span>值班：复盘小组</span></div>
+            <div class="entry-actions">
+              <button class="mini like" type="button">赞 <span class="num">66</span></button>
+              <button class="mini save" type="button">收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" data-cat="虫蛋">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=70" alt="雾化喷头形成的水雾覆盖蛋床，展示灌溉虫蛋日常中的细雾补水环节" loading="lazy" width="700" height="438">
+          <div class="entry-body">
+            <span class="badge">虫蛋看护</span>
+            <h3>喷头更换后的第一轮：雾滴变小，覆盖更匀</h3>
+            <p>老喷头雾滴偏大，蛋床边角总是先积水。更换后雾滴更细，边角与中心含湿差从明显变成基本一致，复核工时也少了。</p>
+            <div class="entry-meta"><span>11 月 26 日</span><span>值班：看护一班</span></div>
+            <div class="entry-actions">
+              <button class="mini like" type="button">赞 <span class="num">31</span></button>
+              <button class="mini save" type="button">收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty" id="emptyState" hidden>没有匹配的日志，换个关键词试试，例如“水脉”“破壳”或“喷头”。</div>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="split">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=70" alt="湿润蛋床与柔和晨光的近景，对应虫族灌溉虫蛋日常中的经验复盘要点" loading="lazy" width="800" height="640">
+        <div>
+          <span class="kicker">Review</span>
+          <h2 id="skills-title">灌溉虫蛋的日常，靠这几条经验稳住节奏</h2>
+          <p>我们把这些年在水脉上踩过的坑，压成四条可以复用的判断。它们不是玄学，而是从记录里反复出现的规律。</p>
+          <ul class="checklist">
+            <li><strong>宁慢勿急：</strong>慢渗十分钟，胜过猛冲三十秒。虫蛋吸收水分有时间窗，冲快了只湿表面。</li>
+            <li><strong>看壳不看表：</strong>含湿读数只是参考，壳色的变化更早反映真实状态。</li>
+            <li><strong>分区不串轮：</strong>一次只推进一个分区，复核完再走下一段，避免把问题带入下一轮。</li>
+            <li><strong>记录到人：</strong>每个确认点都写值班人，出现偏差时才能回溯到具体环节。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="band-title">
+    <div class="wrap">
+      <div class="band">
+        <span class="kicker" style="color:#a9e6d5">Numbers</span>
+        <h2 id="band-title">把日常做成数据，水脉才知道该怎么喂</h2>
+        <p>连续 312 天的记录，让水脉调度从凭经验变成看趋势。每一次灌溉虫蛋作业的流速、时长、复核结果都进入同一张表，偏差会在三天内被看见。</p>
+        <div class="band-stats">
+          <div><b>96.7%</b><span>破壳率区间</span></div>
+          <div><b>18 段</b><span>水脉分区</span></div>
+          <div><b>3 轮</b><span>每日巡检</span></div>
+          <div><b>412 期</b><span>连续日志</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">关于灌溉虫蛋日常的常见问题</h2>
+        <p>新来的值班同伴最常问的几件事，整理在这里，点击问题即可展开。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么灌溉虫蛋要分区轮灌，而不是一次灌完？<span class="sign">+</span></button>
+          <div class="faq-a"><p>一轮灌完全部蛋床会导致后段基质过湿、前段过快沉降，各分区含湿严重不均。分区轮灌让每一段都有独立的复核窗口，问题能在进入下一段前被发现。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">水压偏高会出现什么信号？<span class="sign">+</span></button>
+          <div class="faq-a"><p>最直接的是蛋床表面被冲出浅沟，基质被带离原位；其次是壳面色泽发白、光泽变弱。遇到这种情况要立即降流，并让该分区静置后再复核。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">临近破壳的虫蛋可以继续按常规水量灌吗？<span class="sign">+</span></button>
+          <div class="faq-a"><p>不建议。临近破壳的虫蛋应移入浅床低流速区，用细雾维持表层湿度，水位下降要慢，给幼体破壳后的出水留出缓冲时间。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">夜班灌水量为什么可以少一些？<span class="sign">+</span></button>
+          <div class="faq-a"><p>夜间没有持续的升温蒸发，基质保水时间更长。减量三成后清晨含湿更均匀，也减少了湿膜残留，次日的灌溉虫蛋作业起点会更干净。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">日志里的数字是怎么来的？<span class="sign">+</span></button>
+          <div class="faq-a"><p>所有数字来自当班记录与复核结果，按日汇总后进入长期台账。对外展示的是区间与典型值，用来呈现日常作业的稳定性。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>虫族主攻灌溉虫蛋的日常</h4>
+        <p>一份关于水脉调度、虫蛋看护与破壳预备的长期作业记录，帮助每一位值班同伴把日常做得更稳。</p>
+        <p>日志持续更新中，欢迎把你在灌溉虫蛋环节遇到的问题留在评论区。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#about">日常概览</a></li>
+          <li><a href="#flow">灌溉流程</a></li>
+          <li><a href="#log">作业日志</a></li>
+          <li><a href="#skills">经验复盘</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>相关主题</h4>
+        <ul>
+          <li><a href="#log">虫巢幼体培育</a></li>
+          <li><a href="#log">虫卵灌溉</a></li>
+          <li><a href="#flow">水脉调度</a></li>
+          <li><a href="#faq">破壳预备</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与反馈</h4>
+        <ul>
+          <li><a href="#top">返回页面顶部</a></li>
+          <li><a href="#faq">查阅常见问题</a></li>
+          <li><a href="#" id="reportLink">提交作业反馈</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 虫巢水脉记录站 · 虫族主攻灌溉虫蛋的日常</span>
+      <span>最后更新：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="modal-mask" id="reportMask" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <h3 id="reportTitle">提交作业反馈</h3>
+    <p>如果你在灌溉虫蛋的日常作业中发现流程偏差，或者对某条日志有补充说明，可以在此提交，水脉三班会统一复核后更新记录。</p>
+    <button class="btn btn-primary close" type="button" id="reportClose">我知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 900){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 点赞 / 收藏 / 复制 */
+  document.getElementById('logGrid').addEventListener('click', function(e){
+    var btn = e.target.closest('.mini');
+    if(!btn) return;
+    if(btn.classList.contains('like')){
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        numEl.textContent = n - 1;
+      }else{
+        btn.classList.add('liked');
+        numEl.textContent = n + 1;
+        showToast('已为该条日志点赞');
+      }
+    }else if(btn.classList.contains('save')){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '已收藏' : '收藏';
+      showToast(saved ? '已加入收藏清单' : '已取消收藏');
+    }else if(btn.classList.contains('copy')){
+      var card = btn.closest('.entry');
+      var title = card.querySelector('h3').textContent.trim();
+      var link = location.href.split('#')[0] + '#log';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(title + ' ' + link).then(function(){
+          showToast('链接已复制');
+        }).catch(function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      }else{
+        showToast('链接：' + link);
+      }
+    }
+  });
+
+  /* 筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var entries = Array.prototype.slice.call(document.querySelectorAll('#logGrid .entry'));
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var logCount = document.getElementById('logCount');
+  var emptyState = document.getElementById('emptyState');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    entries.forEach(function(el){
+      var cat = el.getAttribute('data-cat');
+      var text = el.textContent.toLowerCase();
+      var matchCat = (activeFilter === 'all' || cat === activeFilter);
+      var matchQ = (!q || text.indexOf(q) !== -1);
+      var show = matchCat && matchQ;
+      el.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    logCount.textContent = '共 ' + visible + ' 条';
+    emptyState.hidden = visible !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    showToast('已按关键词筛选日志');
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* FAQ 展开折叠 */
+  document.getElementById('faqList').addEventListener('click', function(e){
+    var btn = e.target.closest('.faq-q');
+    if(!btn) return;
+    var item = btn.parentElement;
+    var panel = item.querySelector('.faq-a');
+    var isOpen = item.classList.contains('open');
+    if(isOpen){
+      item.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+      panel.style.maxHeight = '0px';
+    }else{
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded','true');
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 反馈弹窗 */
+  var mask = document.getElementById('reportMask');
+  var reportLink = document.getElementById('reportLink');
+  var reportClose = document.getElementById('reportClose');
+  function openMask(){ mask.classList.add('show'); mask.setAttribute('aria-hidden','false'); reportClose.focus(); }
+  function closeMask(){ mask.classList.remove('show'); mask.setAttribute('aria-hidden','true'); }
+  reportLink.addEventListener('click', function(e){ e.preventDefault(); openMask(); });
+  reportClose.addEventListener('click', function(){ closeMask(); showToast('感谢反馈，已转交水脉三班'); });
+  mask.addEventListener('click', function(e){ if(e.target === mask){ closeMask(); } });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeMask(); } });
+
+  applyFilter();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "虫族主攻灌溉虫蛋的日常",
+  "alternateName": "虫巢水脉记录站",
+  "description": "虫族主攻灌溉虫蛋的日常全记录：从水脉调度、虫蛋温湿度看护到幼体破壳，呈现虫巢作业流程、灌溉虫蛋技巧与经验复盘。",
+  "inLanguage": "zh-CN",
+  "url": "https://example.com/chongzu-guangai-chongdan-ri-chang",
+  "publisher": {
+    "@type": "Organization",
+    "name": "虫巢水脉记录站"
+  },
+  "dateModified": "2026-12-03",
+  "keywords": "虫族主攻灌溉虫蛋的日常,虫巢幼体培育,虫卵灌溉,水脉调度"
+}
+</script>
+</body>
+</html>
