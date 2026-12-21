@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>优质rb灌溉系统npc_智能节水灌溉方案_农田水肥一体化系统</title>
+<meta name="description" content="优质rb灌溉系统npc官网，提供智能节水灌溉、农田水肥一体化与自动化灌溉控制解决方案，助力农业高效用水与稳定增产。">
+<meta name="keywords" content="优质rb灌溉系统npc,智能灌溉系统,节水灌溉,水肥一体化,农田灌溉方案">
+<link rel="canonical" href="https://www.rb-irrigation-npc.example/">
+<style>
+:root{
+  --brand:#0f6e5c;
+  --brand-dark:#0a4f42;
+  --brand-light:#e3f3ee;
+  --accent:#d98a1c;
+  --ink:#172724;
+  --muted:#57696a;
+  --line:#d5e2de;
+  --surface:#f6faf8;
+  --white:#ffffff;
+  --radius:16px;
+  --shadow:0 14px 40px rgba(15,70,60,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--white);
+  line-height:1.75;
+  font-size:16px;
+  overflow-x:hidden;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+::selection{background:var(--brand);color:#fff}
+.container{width:min(1180px,92%);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:999}
+.skip:focus{left:1rem;top:1rem}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:1rem}
+.logo{
+  font-size:clamp(1.1rem,2.2vw,1.45rem);font-weight:800;letter-spacing:.5px;
+  color:var(--brand-dark);display:flex;align-items:center;gap:.6rem;
+}
+.logo-mark{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--brand),#2fa58c);color:#fff;font-size:1.1rem;
+}
+.main-nav ul{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0}
+.main-nav a{color:var(--ink);font-weight:600;font-size:.95rem;padding:.3rem 0;border-bottom:2px solid transparent}
+.main-nav a:hover,.main-nav a.active{color:var(--brand);border-bottom-color:var(--brand);text-decoration:none}
+.header-actions{display:flex;align-items:center;gap:.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.65rem 1.25rem;border-radius:999px;border:1px solid transparent;
+  background:var(--brand);color:#fff;font-weight:700;font-size:.92rem;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn:hover{background:var(--brand-dark);text-decoration:none;transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,110,92,.28)}
+.btn-ghost{background:transparent;color:var(--brand-dark);border-color:var(--brand)}
+.btn-ghost:hover{background:var(--brand-light)}
+.menu-toggle{display:none;background:transparent;border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;color:var(--ink)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#e8f6f1 0%,#f8fdfb 55%,#eef7f4 100%);
+  padding:clamp(3rem,8vw,6rem) 0 clamp(2.5rem,6vw,4rem);
+}
+.hero::after{
+  content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(47,165,140,.22),transparent 68%);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;position:relative;z-index:1}
+.eyebrow{
+  display:inline-block;background:var(--brand-light);color:var(--brand-dark);
+  padding:.35rem .9rem;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.6px;
+}
+h1{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.25;margin:.9rem 0 .8rem;font-weight:800;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--brand)}
+.hero p{color:var(--muted);font-size:1.03rem;max-width:56ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem}
+.stat strong{display:block;font-size:1.45rem;color:var(--brand-dark)}
+.stat span{font-size:.82rem;color:var(--muted)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:22px;box-shadow:var(--shadow);border:1px solid #cfe7e0}
+.hero-badge{
+  position:absolute;bottom:-18px;left:-18px;background:#fff;border-radius:14px;padding:.8rem 1rem;
+  box-shadow:var(--shadow);display:flex;align-items:center;gap:.7rem;border:1px solid var(--line);
+}
+.hero-badge .dot{width:10px;height:10px;border-radius:50%;background:#2fa58c;box-shadow:0 0 0 5px rgba(47,165,140,.18)}
+.hero-badge small{display:block;color:var(--muted);font-size:.72rem}
+.hero-badge strong{font-size:.9rem}
+
+/* Sections */
+.section{padding:clamp(3rem,7vw,5rem) 0}
+.section-alt{background:var(--surface)}
+.section-head{max-width:720px;margin-bottom:2.2rem}
+.section-head h2{font-size:clamp(1.55rem,3vw,2.15rem);margin:.4rem 0 .6rem;line-height:1.3}
+.section-head p{color:var(--muted);margin:0}
+.kicker{color:var(--accent);font-weight:800;font-size:.84rem;letter-spacing:1.2px}
+
+/* Cards grid */
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#b6dcd1}
+.card h3{margin:.5rem 0 .5rem;font-size:1.12rem}
+.card p{color:var(--muted);font-size:.94rem;margin:0}
+.icon{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand-dark);font-weight:800;font-size:1.05rem;
+}
+
+/* Filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.8rem}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.5rem 1.05rem;
+  font-size:.88rem;color:var(--ink);font-weight:600;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:.5rem;background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:.35rem .35rem .35rem 1rem;min-width:240px;
+}
+.search-box input{border:0;outline:0;flex:1;min-width:0;background:transparent;font-size:.92rem}
+.search-box button{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:.4rem .9rem;font-size:.85rem;font-weight:700}
+.no-result{display:none;padding:1.4rem;background:#fff;border:1px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
+
+.product-card{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.product-card img{width:100%;height:200px;object-fit:cover;transition:transform .4s}
+.product-card:hover img{transform:scale(1.04)}
+.product-body{padding:1.2rem;display:flex;flex-direction:column;flex:1}
+.tag{display:inline-block;background:var(--brand-light);color:var(--brand-dark);font-size:.74rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;margin-right:.3rem}
+.product-body h3{font-size:1.06rem}
+.product-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:1rem;border-top:1px solid var(--line)}
+.like-btn,.fav-btn{
+  background:transparent;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;
+  font-size:.82rem;color:var(--muted);transition:all .2s;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--brand);color:var(--brand)}
+.like-btn.liked{background:#fdeeea;border-color:#e8846a;color:#c1502f}
+.fav-btn.saved{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);font-weight:700}
+
+/* Article + aside */
+.two-col{display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;align-items:start}
+.article h2{margin-top:0}
+.article h3{margin:1.6rem 0 .4rem;font-size:1.1rem}
+.article p{color:#3c4d4e;font-size:.97rem}
+.timeline{list-style:none;padding:0;margin:1.2rem 0}
+.timeline li{position:relative;padding-left:1.6rem;margin-bottom:1rem}
+.timeline li::before{content:"";position:absolute;left:0;top:.62rem;width:9px;height:9px;border-radius:50%;background:var(--brand)}
+.timeline strong{display:block}
+.side-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;margin-bottom:1.2rem}
+.side-box h3{margin-top:0;font-size:1.05rem}
+.side-box p{font-size:.9rem;color:var(--muted)}
+.quote{border-left:4px solid var(--accent);background:#fffaf1;padding:1rem 1.2rem;border-radius:0 12px 12px 0;color:#5a4a30;font-size:.94rem}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  background:transparent;border:0;text-align:left;padding:1.05rem 1.3rem;font-weight:700;font-size:.98rem;color:var(--ink);
+}
+.faq-q span{color:var(--brand);font-size:1.2rem;transition:transform .25s}
+.faq-item.open .faq-q span{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.3rem;color:var(--muted);font-size:.93rem}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1.15rem}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand-dark),#127a63 60%,#1f9a7d);
+  color:#fff;border-radius:24px;padding:clamp(2rem,5vw,3rem);display:grid;
+  grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center;
+}
+.cta-band h2{margin:.2rem 0 .6rem;font-size:clamp(1.4rem,3vw,2rem)}
+.cta-band p{color:#d8f2ea;margin:0}
+.cta-form{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:1.2rem}
+.cta-form label{display:block;font-size:.82rem;margin-bottom:.35rem;color:#e6fbf5}
+.cta-form input{width:100%;border:0;border-radius:10px;padding:.7rem .9rem;margin-bottom:.8rem;font-size:.92rem}
+.cta-form .btn{width:100%;background:#fff;color:var(--brand-dark)}
+.cta-form .btn:hover{background:#eafbf5}
+
+/* Footer */
+.site-footer{background:#0c2a24;color:#c8e2da;padding:3rem 0 1.5rem;margin-top:3rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h4{color:#fff;margin:0 0 .8rem;font-size:.98rem}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.5rem;font-size:.88rem}
+.site-footer a{color:#c8e2da}
+.site-footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.2rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.82rem;color:#93b5ac}
+
+/* Floating */
+.floating{position:fixed;right:1.2rem;bottom:1.2rem;display:flex;flex-direction:column;gap:.6rem;z-index:120}
+.float-btn{
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--brand-dark);
+  display:grid;place-items:center;box-shadow:0 8px 20px rgba(15,70,60,.16);font-size:1rem;transition:transform .2s;
+}
+.float-btn:hover{transform:translateY(-3px);background:var(--brand-light)}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:#12332c;color:#fff;
+  padding:.75rem 1.3rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;z-index:200;box-shadow:var(--shadow)
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(10,35,30,.55);display:grid;place-items:center;padding:1.2rem;
+  opacity:0;pointer-events:none;transition:opacity .25s;z-index:300;
+}
+.modal-mask.open{opacity:1;pointer-events:auto}
+.modal{
+  background:#fff;border-radius:20px;max-width:520px;width:100%;padding:1.8rem;position:relative;
+  transform:scale(.96);transition:transform .25s;max-height:88vh;overflow:auto;
+}
+.modal-mask.open .modal{transform:scale(1)}
+.modal h3{margin-top:0}
+.modal p{color:var(--muted);font-size:.93rem}
+.modal-close{
+  position:absolute;top:.8rem;right:.9rem;background:transparent;border:0;font-size:1.4rem;color:var(--muted);
+  line-height:1;padding:.3rem .5rem;border-radius:8px;
+}
+.modal-close:hover{background:var(--surface);color:var(--ink)}
+.form-row{margin-bottom:.9rem}
+.form-row label{display:block;font-size:.84rem;font-weight:700;margin-bottom:.3rem}
+.form-row input,.form-row select,.form-row textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;font-size:.92rem;background:#fff;
+}
+.form-row textarea{min-height:96px;resize:vertical}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .two-col{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .menu-toggle{display:inline-flex}
+  .main-nav{
+    position:absolute;left:0;right:0;top:72px;background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;box-shadow:0 12px 24px rgba(15,70,60,.08)
+  }
+  .main-nav.open{max-height:420px}
+  .main-nav ul{flex-direction:column;gap:0;padding:.5rem 5%}
+  .main-nav li{border-bottom:1px solid var(--line)}
+  .main-nav li:last-child{border-bottom:0}
+  .main-nav a{display:block;padding:.9rem 0}
+  .header-actions .btn{display:none}
+  .search-box{margin-left:0;width:100%}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .floating{right:.8rem;bottom:.8rem}
+  .hero-badge{left:0;right:0;bottom:-14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="优质rb灌溉系统npc 首页">
+      <span class="logo-mark" aria-hidden="true">rb</span>
+      <span>优质rb灌溉系统npc</span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview">系统概览</a></li>
+        <li><a href="#products">灌溉方案</a></li>
+        <li><a href="#architecture">技术架构</a></li>
+        <li><a href="#cases">应用案例</a></li>
+        <li><a href="#news">行业观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-ghost" type="button" data-modal-open="authorModal">联系顾问</button>
+      <a class="btn" href="#contact">获取方案</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">智能节水 · 水肥一体 · 精准控制</span>
+        <h1>优质<em>rb灌溉系统npc</em>，让每一滴水都产生确定价值</h1>
+        <p>优质rb灌溉系统npc是一套面向现代农业与大田经济作物的智能灌溉解决方案，集成了管网压力调节、分区轮灌、墒情感知与远程控制能力。系统以作物需水规律为核心，把灌溉决策从经验判断转向数据驱动，帮助种植基地在节水的同时稳定产量与品质。</p>
+        <div class="hero-cta">
+          <a class="btn" href="#products">查看灌溉方案</a>
+          <a class="btn btn-ghost" href="#architecture">了解技术架构</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>42%</strong><span>平均节水率</span></div>
+          <div class="stat"><strong>96%</strong><span>分区控制准确率</span></div>
+          <div class="stat"><strong>24h</strong><span>远程运维响应</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="优质rb灌溉系统npc在农田中运行的喷灌场景" loading="eager" width="900" height="600">
+        <div class="hero-badge">
+          <span class="dot" aria-hidden="true"></span>
+          <div><small>系统状态</small><strong>墒情联动灌溉已启用</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="overview">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">SYSTEM OVERVIEW</span>
+        <h2>为什么需要优质rb灌溉系统npc</h2>
+        <p>传统灌溉依赖人工开关与固定时长，容易出现过量灌溉、末端压力不足与轮灌冲突。优质rb灌溉系统npc通过统一管网、分区阀控与墒情反馈，把灌溉过程拆解为可测量、可调整、可回溯的环节。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">滴</div>
+          <h3>精准分区轮灌</h3>
+          <p>按地块、作物与生长阶段划分灌溉单元，系统自动排队轮灌，避免多区同时开启造成的压力波动，让末端出水均匀稳定。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">感</div>
+          <h3>墒情感知联动</h3>
+          <p>土壤湿度、气温与蒸发数据共同参与决策，优质rb灌溉系统npc在设定阈值附近自动触发或抑制灌溉，减少无效供水。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">控</div>
+          <h3>远程可视控制</h3>
+          <p>手机与电脑端均可查看分区状态、累计用水与阀门开度，异常压力与流量波动即时推送提醒，运维人员不必逐块巡田。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">肥</div>
+          <h3>水肥一体化协同</h3>
+          <p>灌溉与施肥在同一管网内协同执行，肥液浓度与注肥量可随轮灌计划分段调整，做到水肥同步、按需供给。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">稳</div>
+          <h3>压力与流量稳定</h3>
+          <p>通过稳压阀组与流量计组合，系统在高差地块上也能保持稳定工作压力，降低滴头堵塞与管道破损概率。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">析</div>
+          <h3>用水数据回溯</h3>
+          <p>每次灌溉的时长、水量与分区记录完整留存，为后续种植计划、水费核算和节水考核提供可核对的数据依据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="products">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">SOLUTIONS</span>
+        <h2>按场景选择的优质rb灌溉系统npc方案</h2>
+        <p>不同地块的水源条件、作物类型与劳动力结构差异明显。以下方案可按编号筛选，也可直接输入作物或场景关键词检索。</p>
+      </div>
+      <div class="filter-bar">
+        <button class="chip active" type="button" data-filter="all">全部方案</button>
+        <button class="chip" type="button" data-filter="大田">大田作物</button>
+        <button class="chip" type="button" data-filter="果园">果园经作</button>
+        <button class="chip" type="button" data-filter="温室">温室设施</button>
+        <div class="search-box">
+          <input id="productSearch" type="search" placeholder="搜索方案或作物" aria-label="搜索灌溉方案">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+      </div>
+      <div class="grid grid-3" id="productGrid">
+        <article class="card product-card reveal" data-cat="大田" data-key="大田 小麦 玉米 轮灌 滴灌">
+          <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=700&q=80" alt="大田滴灌带在优质rb灌溉系统npc中铺设的场景" loading="lazy" width="700" height="400">
+          <div class="product-body">
+            <div><span class="tag">大田</span><span class="tag">轮灌</span></div>
+            <h3>大田分区轮灌方案</h3>
+            <p>面向小麦、玉米等大田作物，采用分区磁阀与压力补偿滴灌带，按轮灌组顺序执行，适配长距离输水与高差地块。</p>
+            <div class="product-foot">
+              <button class="like-btn" type="button" data-base="128">赞 <b>128</b></button>
+              <button class="fav-btn" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card product-card reveal" data-cat="果园" data-key="果园 柑橘 苹果 微喷 施肥">
+          <img src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=700&q=80" alt="果园微喷灌在优质rb灌溉系统npc中的布管示意" loading="lazy" width="700" height="400">
+          <div class="product-body">
+            <div><span class="tag">果园</span><span class="tag">水肥一体</span></div>
+            <h3>果园微喷水肥一体方案</h3>
+            <p>针对柑橘、苹果等果园，微喷头覆盖树盘与根系分布区，注肥系统随轮灌分段投加，兼顾降温与施肥需求。</p>
+            <div class="product-foot">
+              <button class="like-btn" type="button" data-base="96">赞 <b>96</b></button>
+              <button class="fav-btn" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card product-card reveal" data-cat="温室" data-key="温室 大棚 蔬菜 滴箭 精准">
+          <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=700&q=80" alt="温室大棚内的优质rb灌溉系统npc精准滴灌设施" loading="lazy" width="700" height="400">
+          <div class="product-body">
+            <div><span class="tag">温室</span><span class="tag">精密控制</span></div>
+            <h3>温室精密滴灌方案</h3>
+            <p>适用于温室蔬菜与育苗场景，滴箭与压力补偿滴头结合，按苗床分区独立控制，支持短时高频的微灌节奏。</p>
+            <div class="product-foot">
+              <button class="like-btn" type="button" data-base="73">赞 <b>73</b></button>
+              <button class="fav-btn" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card product-card reveal" data-cat="大田" data-key="大田 喷灌 牧草 经济作物 移动">
+          <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=700&q=80" alt="喷灌设备在田间覆盖大面积作物的画面" loading="lazy" width="700" height="400">
+          <div class="product-body">
+            <div><span class="tag">大田</span><span class="tag">喷灌</span></div>
+            <h3>大田喷灌混合方案</h3>
+            <p>适合牧草与连片经济作物，喷灌与滴灌混合布置，提高单次灌溉覆盖效率，并可根据风速自动调整喷洒时段。</p>
+            <div class="product-foot">
+              <button class="like-btn" type="button" data-base="64">赞 <b>64</b></button>
+              <button class="fav-btn" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card product-card reveal" data-cat="果园" data-key="果园 山地 高差 稳压 自压">
+          <img src="https://images.unsplash.com/photo-1444858291040-58f756a3bdd6?auto=format&fit=crop&w=700&q=80" alt="山地果园中优质rb灌溉系统npc的稳压输水管网" loading="lazy" width="700" height="400">
+          <div class="product-body">
+            <div><span class="tag">果园</span><span class="tag">山地稳压</span></div>
+            <h3>山地果园稳压方案</h3>
+            <p>山地果园高差大、末端易欠压，系统配置级联减压与流量均衡设计，确保上坡段与坡底出水偏差控制在合理范围。</p>
+            <div class="product-foot">
+              <button class="like-btn" type="button" data-base="58">赞 <b>58</b></button>
+              <button class="fav-btn" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card product-card reveal" data-cat="温室" data-key="温室 育苗 雾化 湿度 降温">
+          <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=700&q=80" alt="育苗温室内微雾喷头运行的灌溉环境" loading="lazy" width="700" height="400">
+          <div class="product-body">
+            <div><span class="tag">温室</span><span class="tag">微雾</span></div>
+            <h3>育苗微雾降温方案</h3>
+            <p>为育苗棚提供微雾湿度调节，与滴灌供水独立回路，高温时段自动短时喷雾，降低叶面蒸腾压力。</p>
+            <div class="product-foot">
+              <button class="like-btn" type="button" data-base="41">赞 <b>41</b></button>
+              <button class="fav-btn" type="button">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">未找到匹配的方案，请尝试更换关键词，例如「果园」「温室」「轮灌」。</p>
+    </div>
+  </section>
+
+  <section class="section" id="architecture">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">ARCHITECTURE</span>
+        <h2>优质rb灌溉系统npc的技术架构</h2>
+        <p>系统从水源端到作物端分为四级链路，每一级都保留监测点与手动旁通，确保在设备检修、断电或通信中断时仍可维持基本灌溉能力。</p>
+      </div>
+      <div class="two-col">
+        <div class="article reveal">
+          <h3>水源与首部枢纽</h3>
+          <p>首部枢纽承担过滤、稳压、计量与注肥功能。优质rb灌溉系统npc采用三级过滤组合，并根据水质调整反冲洗周期；稳压阀组在进水压力波动时维持下游工作压力，流量计则实时记录瞬时与累计水量，为分区核算提供基础数据。</p>
+          <h3>输配水管网</h3>
+          <p>干管、支管与毛管按水力学计算确定管径，减少长距离输水的沿程损失。系统在高差地块上设置分段减压，避免坡底压力过高造成滴头脱落与管道接头渗漏。</p>
+          <h3>田间灌水器与阀控</h3>
+          <p>根据作物与土壤类型选择压力补偿滴头、微喷头或喷枪。分区电磁阀由控制器集中调度，阀组状态与开度回传至平台，形成闭环。优质rb灌溉系统npc的分区数量可随地块规模扩展，支持后续加装而不必重建主控。</p>
+          <h3>感知层与决策平台</h3>
+          <p>墒情探头、气象站与管道压力表共同构成感知层，数据按固定周期上传。平台依据作物需水模型与阈值规则生成灌溉建议，人工可一键确认或调整，全部操作留痕可查。</p>
+          <ul class="timeline">
+            <li><strong>采集：</strong>土壤湿度、温度、风速与管道压力同步上传。</li>
+            <li><strong>判断：</strong>结合轮灌计划与阈值规则生成分区执行序列。</li>
+            <li><strong>执行：</strong>控制器按序开启阀组，注肥系统同步投加。</li>
+            <li><strong>复盘：</strong>用水与施肥记录归档，支撑下一轮计划调整。</li>
+          </ul>
+          <p>这套架构的意义在于把灌溉从一次性的设备采购，变为可持续优化的运行体系。优质rb灌溉系统npc强调模块化与开放接口，水利部门、种植合作社与第三方农服机构均可在授权范围内读取数据。</p>
+        </div>
+        <aside class="reveal">
+          <div class="side-box">
+            <h3>系统配置速览</h3>
+            <p>单套主控可支持 16 至 64 个分区，扩展后可达 128 区；通信采用有线与无线双通道，断网状态下控制器仍可执行本地计划。</p>
+          </div>
+          <div class="side-box">
+            <h3>适配土壤与作物</h3>
+            <p>沙壤土、黏土与大田旱作、果园、设施蔬菜均有对应参数模板，参数可依据实测墒情持续修正。</p>
+          </div>
+          <div class="quote">“把灌溉时长交给数据，把人的经验留给选种与农事判断。”——优质rb灌溉系统npc技术团队</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="cases">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">CASES</span>
+        <h2>优质rb灌溉系统npc的应用案例</h2>
+        <p>以下案例覆盖大田、果园与设施三条主线，记录了部署前后在水耗与人工投入上的变化。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <h3>华北小麦灌区 · 轮灌改造</h3>
+          <p>灌区面积约 1200 亩，改造前依靠人工开阀，轮灌顺序常出现冲突。接入优质rb灌溉系统npc后，分区自动排队执行，单季用水下降明显，夜间灌溉无需值守。</p>
+        </article>
+        <article class="card reveal">
+          <h3>赣南柑橘园 · 水肥一体</h3>
+          <p>丘陵果园高差约 60 米，末端压力不稳。系统增加分段减压与流量均衡，微喷覆盖树盘，注肥分段投加，果品均匀度提升，人工巡园频次下降。</p>
+        </article>
+        <article class="card reveal">
+          <h3>山东设施蔬菜 · 精密滴灌</h3>
+          <p>连栋温室内按苗床分区控制，短时高频微灌配合墒情阈值，减少棚内积水与病害风险。控制器本地计划保证了停电恢复后的连续运行。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="news">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">INSIGHTS</span>
+        <h2>行业观察与运行提示</h2>
+        <p>围绕节水改造、设备维护与灌溉调度，记录来自田间一线的经验与判断。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <span class="tag">节水改造</span>
+          <h3>轮灌组划分的三个常见误区</h3>
+          <p>一是仅按面积平均分组，忽略高程差异；二是把高耗水作物与低耗水作物混编；三是未预留检修阀。合理分组应以压力均衡与作物需水阶段为前提。</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">设备维护</span>
+          <h3>过滤器反冲洗周期怎么定</h3>
+          <p>通常以进出水压差作为触发依据，而不是固定天数。水源含沙量变化明显的季节，应缩短巡检间隔，避免滤网堵塞导致末端流量下降。</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">运行调度</span>
+          <h3>夜间灌溉的价值被低估</h3>
+          <p>夜间蒸发损耗低、风扰小，灌溉均匀度更高。优质rb灌溉系统npc支持夜间时段自动执行，运维人员次日查看记录即可确认完成情况。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">FAQ</span>
+        <h2>关于优质rb灌溉系统npc的常见问题</h2>
+        <p>点击问题展开查看解答，如需进一步沟通，可通过右侧按钮联系技术顾问。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">优质rb灌溉系统npc适合多大规模的地块？<span aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>系统以分区为扩展单位，小规模地块可单控部署，大面积灌区通过增加分区与通信中继逐步扩展，主控与平台无需更换。实际配置需结合水源流量、管网长度与轮灌周期共同测算。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">断网或停电后系统还能正常灌溉吗？<span aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>控制器内置本地计划，通信中断时仍按已下发的轮灌顺序执行；停电恢复后自动校准阀门状态。建议在首部保留手动旁通，便于检修期间维持基本供水。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">水肥一体化会不会造成滴头堵塞？<span aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>关键在于过滤与冲洗。优质rb灌溉系统npc在注肥后安排清水冲洗时段，配合压力补偿滴头，可显著降低堵塞风险。水质较硬的地区建议增加软化或沉淀处理。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">系统部署需要多久？<span aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>中小规模地块通常在数周内完成管网铺设与调试；大规模灌区需按分区错峰施工，避免影响当季灌溉。施工前会进行现场勘察并输出分区与压力计算方案。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">运行数据能否接入现有管理平台？<span aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>支持通过标准接口输出分区用水、阀门状态与墒情数据，具体对接方式与授权范围可在实施阶段确认。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <span class="eyebrow" style="background:rgba(255,255,255,.18);color:#eafbf5">GET STARTED</span>
+          <h2>为你的地块配置优质rb灌溉系统npc</h2>
+          <p>留下联系方式与地块面积，技术顾问将在 24 小时内反馈分区建议与配置清单。</p>
+        </div>
+        <form class="cta-form" id="ctaForm" novalidate>
+          <label for="ctaName">联系人</label>
+          <input id="ctaName" type="text" placeholder="请输入姓名" required>
+          <label for="ctaPhone">联系电话</label>
+          <input id="ctaPhone" type="tel" placeholder="请输入手机号" required>
+          <button class="btn" type="submit">提交需求</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>优质rb灌溉系统npc</h4>
+        <p style="font-size:.88rem">专注智能节水灌溉与农田水肥一体化，为种植基地提供从勘察、设计到运维的完整支持。</p>
+      </div>
+      <div>
+        <h4>方案</h4>
+        <ul>
+          <li><a href="#products">大田分区轮灌</a></li>
+          <li><a href="#products">果园水肥一体</a></li>
+          <li><a href="#products">温室精密滴灌</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="#architecture">技术架构</a></li>
+          <li><a href="#cases">应用案例</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li>服务热线：400-000-0000</li>
+          <li>邮箱：service@rb-irrigation-npc.example</li>
+          <li><button class="like-btn" type="button" id="copyLink" style="margin-top:.3rem">复制本页链接</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 优质rb灌溉系统npc 品牌官方网站</span>
+      <span>关键词：优质rb灌溉系统npc · 智能灌溉 · 节水灌溉</span>
+    </div>
+  </div>
+</footer>
+
+<div class="floating">
+  <button class="float-btn" type="button" id="backTop" aria-label="回到顶部" title="回到顶部">↑</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="authorModal" role="dialog" aria-modal="true" aria-labelledby="authorTitle">
+  <div class="modal">
+    <button class="modal-close" type="button" data-modal-close aria-label="关闭">×</button>
+    <h3 id="authorTitle">联系技术顾问</h3>
+    <p>优质rb灌溉系统npc技术团队提供地块勘察、分区设计与运行培训。填写信息后我们会尽快与你联系。</p>
+    <form id="modalForm" novalidate>
+      <div class="form-row">
+        <label for="mName">姓名</label>
+        <input id="mName" type="text" placeholder="请输入姓名">
+      </div>
+      <div class="form-row">
+        <label for="mScene">地块类型</label>
+        <select id="mScene">
+          <option>大田作物</option>
+          <option>果园经作</option>
+          <option>温室设施</option>
+          <option>其他</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="mNote">需求说明</label>
+        <textarea id="mNote" placeholder="例如：面积、水源条件、期望节水目标"></textarea>
+      </div>
+      <button class="btn" type="submit">发送咨询</button>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"优质rb灌溉系统npc",
+  "url":"https://www.rb-irrigation-npc.example/",
+  "logo":"https://www.rb-irrigation-npc.example/logo.png",
+  "description":"提供智能节水灌溉、农田水肥一体化与自动化灌溉控制解决方案的品牌官网。",
+  "slogan":"让每一滴水都产生确定价值",
+  "foundingDate":"2016",
+  "contactPoint":{
+    "@type":"ContactPoint",
+    "telephone":"400-000-0000",
+    "contactType":"customer service",
+    "email":"service@rb-irrigation-npc.example",
+    "areaServed":"CN",
+    "availableLanguage":["zh-CN"]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"优质rb灌溉系统npc",
+  "url":"https://www.rb-irrigation-npc.example/",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.rb-irrigation-npc.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toastEl=document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var menuToggle=document.getElementById('menuToggle');
+  var mainNav=document.getElementById('mainNav');
+  menuToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* 导航高亮 */
+  var sections=['overview','products','architecture','cases','news','faq'];
+  var navLinks=mainNav.querySelectorAll('a');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(l){
+            l.classList.toggle('active', l.getAttribute('href')==='#'+en.target.id);
+          });
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(id){
+      var el=document.getElementById(id);
+      if(el) io.observe(el);
+    });
+  }
+
+  /* 方案筛选与搜索 */
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#productGrid .product-card');
+  var noResult=document.getElementById('noResult');
+  var searchInput=document.getElementById('productSearch');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var kw=(searchInput.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var catOk = currentFilter==='all' || card.dataset.cat===currentFilter;
+      var key=(card.dataset.key||'')+' '+card.textContent.toLowerCase();
+      var kwOk = !kw || key.toLowerCase().indexOf(kw)>-1;
+      var show = catOk && kwOk;
+      card.style.display = show?'':'none';
+      if(show) shown++;
+    });
+    noResult.style.display = shown?'none':'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      currentFilter=chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+  document.getElementById('searchBtn').addEventListener('click',function(){
+    applyFilter();
+    toast('已按「'+(searchInput.value||'全部')+'」筛选方案');
+  });
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var b=btn.querySelector('b');
+      if(!b) return;
+      var n=parseInt(b.textContent,10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        b.textContent=n-1;
+      }else{
+        btn.classList.add('liked');
+        b.textContent=n+1;
+        toast('已点赞，感谢你的认可');
+      }
+    });
+  });
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'已收藏':'收藏';
+      toast(saved?'方案已加入收藏':'已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 弹窗 */
+  function openModal(id){
+    var m=document.getElementById(id);
+    if(!m) return;
+    m.classList.add('open');
+    document.body.style.overflow='hidden';
+  }
+  function closeModal(m){
+    m.classList.remove('open');
+    document.body.style.overflow='';
+  }
+  document.querySelectorAll('[data-modal-open]').forEach(function(b){
+    b.addEventListener('click',function(){openModal(b.dataset.modalOpen);});
+  });
+  document.querySelectorAll('[data-modal-close]').forEach(function(b){
+    b.addEventListener('click',function(){closeModal(b.closest('.modal-mask'));});
+  });
+  document.querySelectorAll('.modal-mask').forEach(function(mask){
+    mask.addEventListener('click',function(e){
+      if(e.target===mask) closeModal(mask);
+    });
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      document.querySelectorAll('.modal-mask.open').forEach(closeModal);
+    }
+  });
+
+  /* 表单反馈 */
+  var modalForm=document.getElementById('modalForm');
+  modalForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('mName').value.trim();
+    if(!name){toast('请填写姓名后再提交');return;}
+    closeModal(modalForm.closest('.modal-mask'));
+    modalForm.reset();
+    toast('咨询已提交，顾问将在24小时内联系你');
+  });
+  var ctaForm=document.getElementById('ctaForm');
+  ctaForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('ctaName').value.trim();
+    var p=document.getElementById('ctaPhone').value.trim();
+    if(!n||!p){toast('请完整填写联系人姓名与电话');return;}
+    ctaForm.reset();
+    toast('需求已收到，我们将尽快联系你');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('链接已复制到剪贴板');});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');}catch(err){}
+      document.body.removeChild(ta);
+      toast('链接已复制到剪贴板');
+    }
+  });
+
+  /* 回到顶部 */
+  document.getElementById('backTop').addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 滚动显现 */
+  var reveals=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var ro=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('visible');
+          ro.unobserve(en.target);
+        }
+      });
+    },{threshold:.12});
+    reveals.forEach(function(el){ro.observe(el);});
+  }else{
+    reveals.forEach(function(el){el.classList.add('visible');});
+  }
+})();
+</script>
+</body>
+</html>
